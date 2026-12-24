@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein schöner Tag</title>
+<link rel="stylesheet" href="spiel.css?v=11">
+<link rel="stylesheet" href="geschichte.css?v=11">
+</head>
+<body>
+<header class="leiste">
+  <a class="zurueck" href="auswahl.html?v=11">Spiel&shy;auswahl</a>
+  <span class="szenenname">Ein schöner Tag</span>
+  <span>Gehört <b id="gehoert">0</b> von 8</span>
+  <a class="weiter" href="hinter-gittern.html?v=11">Zum ersten Spiel</a>
+</header>
+<main class="buehne" id="buehne" style="background-image:url(bilder/stadt-belebt.webp)">
+  <section class="kasten oben" id="kasten">
+    <h1 id="wer">Ein schöner Tag</h1>
+    <p id="text" role="status">Die Postkutsche hat dich gerade abgesetzt. Hier wird nicht geschossen. Tipp die Leute an und hör dich nach der Bande um.</p>
+    <a class="gross" href="hinter-gittern.html?v=11">Weiter zum Sheriff</a>
+  </section>
+</main>
+<script>
+// Lage der Leute im Bild (1536 x 1024): links, oben, Breite, Höhe. Dazu, wer spricht und was.
+const LEUTE = [
+  [215, 450, 115, 245, "Der Sheriff", "Willkommen in Fort Jotis! Einen aus der Bande habe ich schon hinter Gittern."],
+  [90, 555, 210, 260, "Der müde Mann", "Ich schlafe gar nicht! Ich habe fünf Fremde gezählt. Oder waren es zehn?"],
+  [365, 510, 170, 310, "Die Frau mit dem Korb", "Pass auf die mit den Flaschen auf! Triff nur die Flasche, sonst wird es teuer."],
+  [500, 500, 95, 205, "Der Postbote", "Eilbrief aus White Horse City: Die Bank dort hat Angst um ihr Geld!"],
+  [565, 640, 80, 80, "Der Hund", "Wuff! Das heißt: Bitte nicht auf mich schießen."],
+  [745, 465, 130, 140, "Der Bauer", "Ein Cowboy ohne Pferd? Deins habe ich gesehen, die Bande hat es mitgenommen!"],
+  [1130, 265, 280, 80, "Die Leute auf dem Balkon", "Huhu! Schau immer auch nach oben, die Gauner klettern gern auf Dächer."],
+  [1040, 680, 460, 250, "Die Kinder", "Wenn du alle fängst, macht die Schießbude auf. Versprochen!"],
+];
+const $ = id => document.getElementById(id), gehoert = new Set();
+LEUTE.forEach(([x, y, b, h, wer, was], i) => {
+  const p = document.createElement("button");
+  p.type = "button"; p.className = "person"; p.setAttribute("aria-label", wer + " ansprechen");
+  p.style.cssText = `left:${x / 15.36}%;top:${y / 10.24}%;width:${b / 15.36}%;height:${h / 10.24}%`;
+  p.addEventListener("click", () => {
+    $("wer").textContent = wer; $("text").textContent = was;
+    p.classList.add("gehoert"); gehoert.add(i); $("gehoert").textContent = gehoert.size;
+    if (gehoert.size === LEUTE.length) $("text").textContent = was + " Doch was ist das für ein Lärm drüben im Gefängnis?";
+  });
+  $("buehne").append(p);
+});
+</script>
+</body>
+</html>

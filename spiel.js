@@ -9,6 +9,8 @@ const STUFEN = {
 const PUNKTE = { gauner: 100, flasche: 150, abzug: -50, sache: 50 };
 
 const NAME = document.body.dataset.szene, SZENE = SZENEN[NAME];
+// Duell, Finale und Schießbude haben eigene Regeln in einer eigenen Datei (duell.js, finale.js, schiessbude.js).
+const regie = typeof REGIE === "undefined" ? {} : REGIE;
 
 const HOCHKANT = matchMedia("(pointer: coarse) and (orientation: portrait) and (max-width: 600px)");
 
@@ -19,9 +21,11 @@ let mitgebracht = Punktestand.summe(NAME);     // Punkte aus den anderen Szenen
 let laeuft = false, punkte = 0, zeit, naechster, gauner = [], kaputt, zaehler, freundFrei, letzterTakt, meldungBis;
 
 buehne.style.backgroundImage = `url("bilder/${SZENE.bild}.webp")`;
-$("held").style.left = SZENE.held.links + "%";
-$("held").style.height = SZENE.held.hoehe + "%";
-if (SZENE.held.nachLinks) $("held").style.scale = "-1 1";
+if (SZENE.held) {
+  $("held").style.left = SZENE.held.links + "%";
+  $("held").style.height = SZENE.held.hoehe + "%";
+  if (SZENE.held.nachLinks) $("held").style.scale = "-1 1";
+} else $("held").hidden = true;
 // Bildteile, die vor den Gaunern stehen, zum Beispiel Geländer und Türflügel.
 for (const t of SZENE.vorne ?? []) {
   const el = document.createElement("img");
@@ -61,7 +65,7 @@ function geraeusch(art) {
       return;
     }
     const [dauer, frequenz, filterart, laut] = {
-      schuss: [.28, 1400, "lowpass", .5], pappe: [.12, 420, "lowpass", .6], glas: [.35, 4200, "highpass", .3],
+      schuss: [.28, 1400, "lowpass", .5], pappe: [.12, 420, "lowpass", .6], glas: [.35, 4200, "highpass", .3], blech: [.18, 2600, "bandpass", 1.2],
     }[art];
     const puffer = audio.createBuffer(1, audio.sampleRate * dauer, audio.sampleRate), d = puffer.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
@@ -106,7 +110,7 @@ function stoeren(a, b) {
 }
 function klappHoch() {
   const freiePlaetze = SZENE.plaetze.filter(p => gauner.every(g => !stoeren(g.platz, p)));
-  const nummern = [1, 2, 3, 4, 5].concat(freundFrei ? [6] : []).filter(n => gauner.every(g => g.nr !== n));
+  const nummern = [1, 2, 3, 4, 5].concat(freundFrei ? [6] : []).filter(n => gauner.every(g => g.nr !== n) && (regie.darf?.(n) ?? true));
   if (!freiePlaetze.length || !nummern.length) return;
   aufstellen(zufall(nummern), zufall(freiePlaetze));
 }
@@ -147,6 +151,7 @@ function schuss(e) {
   const held = $("held"); held.classList.remove("schuss"); held.getBoundingClientRect(); held.classList.add("schuss");
   zaehler.schuesse++;
 
+  if (regie.schuss?.(x, y)) return;
   // Wer weiter vorne steht, wird zuerst getroffen.
   for (const g of [...gauner].sort((a, b) => b.platz.y - a.platz.y)) {
     const u = (x - g.platz.x + g.b / 2) / g.b, v = (y - g.platz.y + g.platz.h) / g.platz.h;
@@ -156,13 +161,13 @@ function schuss(e) {
     if (g.ruecken) { if (!figur(1 - u)) continue; return duellZuFrueh(x, y); }   // Die Rückseite ist seitenverkehrt.
     if (f && u >= f[0] && u <= f[2] && v >= f[1] && v <= f[3]) {
       g.bild.src = `bilder/gauner-${g.nr}-ohne-flasche.webp`;
-      geraeusch("glas"); scherben(x, y, "#c9a227"); werte(PUNKTE.flasche, x, y); zaehler.flaschen++; g.richtig = true;
+      geraeusch("glas"); scherben(x, y, "#c9a227"); werte(PUNKTE.flasche, x, y); zaehler.flaschen++; g.richtig = true; regie.treffer?.(g);
       return klappUm(g, 550);
     }
     if (!figur(u)) continue;
     geraeusch("pappe");
     if (f) { werte(PUNKTE.abzug, x, y); zaehler.falsch++; }
-    else { werte(PUNKTE.gauner, x, y); zaehler.gauner++; g.richtig = true; }
+    else { werte(PUNKTE.gauner, x, y); zaehler.gauner++; g.richtig = true; regie.treffer?.(g); }
     return klappUm(g);
   }
   const drin = s => ((x - s.x) / s.rx) ** 2 + ((y - s.y) / s.ry) ** 2 <= 1;
@@ -187,9 +192,9 @@ function takt(jetzt) {
   zeit -= dt; naechster -= dt;
   const rest = Math.max(0, Math.ceil(zeit));
   $("zeit").textContent = `${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, "0")}`;
-  if (SZENE.duell) {                                 // Das Duell hat seinen eigenen Ablauf, siehe duell.js.
+  if (regie.takt) {                                  // Duell und Schießbude haben ihren eigenen Ablauf.
     if (zeit <= meldungBis) $("meldung").textContent = "";
-    duellTakt(dt);
+    regie.takt(dt);
     return requestAnimationFrame(takt);
   }
   if (zeit <= meldungBis) $("meldung").textContent = "";
@@ -209,7 +214,8 @@ function start(wahl = "normal") {
   zaehler = { schuesse: 0, gauner: 0, flaschen: 0, falsch: 0, sachen: 0 };
   gauner = []; ziele.replaceChildren(); document.querySelectorAll(".offen").forEach(f => f.classList.remove("offen")); effekte.replaceChildren(); $("meldung").textContent = "";
   mitgebracht = Punktestand.summe(NAME); Punktestand.merken(NAME, 0); $("punkte").textContent = mitgebracht; $("anfang").hidden = $("ende").hidden = true;
-  if (SZENE.duell) { meldungBis = -Infinity; duellStart(wahl); }
+  if (regie.takt) meldungBis = -Infinity;
+  regie.start?.(wahl);
   laeuft = true; buehne.classList.add("laeuft"); letzterTakt = performance.now(); requestAnimationFrame(takt);
 }
 function schluss() {
@@ -219,7 +225,7 @@ function schluss() {
   $("endpunkte").textContent = punkte;
   $("stufe").textContent = `auf Stufe ${stufe.name}`;
   $("zusammen").textContent = mitgebracht + punkte;
-  $("statistik").textContent = SZENE.duell ? duellStatistik() : `Gauner umgeschossen: ${z.gauner}. Flaschen getroffen: ${z.flaschen}. Sachen zerschossen: ${z.sachen}. Falsch getroffen: ${z.falsch}.`;
+  $("statistik").textContent = regie.statistik ? regie.statistik() : `Gauner umgeschossen: ${z.gauner}. Flaschen getroffen: ${z.flaschen}. Sachen zerschossen: ${z.sachen}. Falsch getroffen: ${z.falsch}.`;
   $("ende").hidden = false;
 }
 

@@ -64,17 +64,17 @@
   <section class="tafel">
     <p>Die Bande hat dem Cowboy bei einem Raubzug sein Pferd gestohlen. Mit der Postkutsche ist er ihr bis nach Fort Jotis gefolgt.</p>
     <p>Doch die Gauner sind schon am Werk: Erst holen sie ihren Freund aus dem Knast. Dann sind die Bank, der Saloon und der Zug auf Gleis 1 dran. Danach wollen sie durch den Big Micks Canyon nach Dusty Town verschwinden.</p>
-    <p><a class="auf" href="hinter-gittern.html?v=10">Halte sie auf!</a></p>
+    <p><a class="auf" href="hinter-gittern.html?v=11">Halte sie auf!</a></p>
   </section>
   <div class="start">
-    <a class="knopf" href="hinter-gittern.html?v=10">Los geht's</a>
-    <a class="aussuchen" href="auswahl.html?v=10">Spiel aussuchen</a>
+    <a class="knopf" href="schoener-tag.html?v=11">Los geht's</a>
+    <a class="aussuchen" href="auswahl.html?v=11">Spiel aussuchen</a>
   </div>
 </main>
-<script src="punktestand.js?v=10"></script>
+<script src="punktestand.js?v=11"></script>
 <script>
   // Ein neues Spiel beginnt mit null Punkten.
-  for (const a of document.querySelectorAll('a[href^="hinter-gittern"]')) a.addEventListener("click", () => Punktestand.loeschen());
+  for (const a of document.querySelectorAll('a[href^="hinter-gittern"], a[href^="schoener-tag"]')) a.addEventListener("click", () => Punktestand.loeschen());
 </script>
 </body>
 </html>

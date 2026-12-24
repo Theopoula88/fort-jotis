@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Schießbude</title>
+<link rel="stylesheet" href="spiel.css?v=11">
+</head>
+<body data-szene="schiessbude">
+<header class="leiste">
+  <a class="zurueck" href="auswahl.html?v=11">Spiel&shy;auswahl</a>
+  <span>Punkte <b id="punkte">0</b></span>
+  <span class="szenenname">Die Schießbude</span>
+  <span>Zeit <b id="zeit">1:30</b></span>
+  <button type="button" id="ton" aria-pressed="true">Ton an</button>
+  <a class="weiter" href="index.html?v=11">Zum Startbild</a>
+</header>
+<main class="buehne" id="buehne">
+  <div id="ziele"></div>
+  <img class="held" id="held" src="bilder/cowboy-schiesst.webp" alt="">
+  <div id="effekte"></div>
+  <p class="meldung" id="meldung" role="status"></p>
+
+  <section class="tafel" id="anfang">
+    <h1>Die Schießbude</h1>
+    <p>Fort Jotis feiert, und du hast ein Bonusspiel gewonnen. Räum die Bude ab!</p>
+    <div class="regeln drei">
+      <div><img src="bilder/schiessbude-dosen.webp" alt="Dosenpyramide"><p><b>Dosen</b><br>Je 50 Punkte, unten treffen lohnt sich</p></div>
+      <div><img src="bilder/blechrose.webp" alt="Blechrose"><p><b>Blechrosen</b><br>Auf dem Laufband: 100 Punkte</p></div>
+      <div><img src="bilder/schild-zielscheibe.webp" alt="Zielscheibe"><p><b>Zielscheibe</b><br>Nur wenn sie leuchtet: 200 Punkte</p></div>
+    </div>
+    <p>Stapel ganz abgeräumt: 100 extra. Laternen: je 50. Budenmann oder Kinder getroffen: 50 Abzug.</p>
+    <div class="stufen">
+      <button type="button" class="gross" id="start">Normal</button>
+      <button type="button" class="gross" id="schnell">Schnell</button>
+    </div>
+  </section>
+
+  <section class="tafel" id="ende" hidden>
+    <h1>Die Bude ist zu!</h1>
+    <p>Der Budenmann staunt: So hat hier noch keiner geschossen.</p>
+    <p class="ergebnis"><b id="endpunkte">0</b> Punkte <span id="stufe"></span></p>
+    <p><strong>Zusammen bis jetzt: <span id="zusammen">0</span> Punkte</strong></p>
+    <p id="statistik"></p>
+    <button type="button" class="gross" id="nochmal">Nochmal</button>
+    <a href="index.html?v=11">Zum Startbild</a>
+  </section>
+</main>
+<script src="punktestand.js?v=11"></script>
+<script src="gauner-daten.js?v=11"></script>
+<script src="szenen.js?v=11"></script>
+<script src="schiessbude.js?v=11"></script>
+<script src="spiel.js?v=11"></script>
+</body>
+</html>

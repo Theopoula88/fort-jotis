@@ -1,0 +1,39 @@
+/* Für die Bilder ohne Schießen: der ruhige Anfang und der Schluss. */
+.kasten { position: absolute; z-index: 20; padding: 1.2cqw 2cqw; text-align: center; font-size: max(1.8cqw, 13px); line-height: 1.35; background: #f3dfb4; border: .4cqw solid #6b3f1f; border-radius: .8cqw; box-shadow: .5cqw .5cqw 0 rgba(43, 23, 12, .5); }
+.kasten h1 { margin: 0 0 .5cqw; font-size: max(3.2cqw, 18px); line-height: 1.1; color: #7a1f12; }
+.kasten p { margin: 0 0 .7cqw; }
+.gross { display: inline-block; text-decoration: none; }
+.gross:focus-visible { outline: 3px solid #fff1cf; }
+
+/* Ein schöner Tag: Leute zum Antippen */
+.person { position: absolute; padding: 0; background: none; border: 0; z-index: 5; }
+.person::after { content: ""; position: absolute; left: 50%; top: -1.6cqw; width: 2cqw; height: 2cqw; margin: -1cqw; border-radius: 50%; background: #fff1cf; border: .5cqw solid #8f2616; animation: pochen 1.4s infinite; }
+.person.gehoert::after { animation: none; background: #8f2616; border-color: #fff1cf; opacity: .55; transform: scale(.7); }
+@keyframes pochen { 50% { transform: scale(1.35); } }
+.oben { left: 50%; top: 1.5%; transform: translateX(-50%); width: 42cqw; }
+.oben p { min-height: 4.05em; }
+.unten { left: 50%; bottom: 1.5%; transform: translateX(-50%); width: 56cqw; }
+
+/* Der Schluss */
+.bild { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+.bild img { position: absolute; }
+.zelle { position: absolute; left: 39.6%; top: 18.8%; width: 28.8%; height: 53.6%; overflow: hidden; }
+.gitter { position: absolute; inset: 0; transform: translateY(-104%); transition: transform .7s cubic-bezier(.6, 0, .9, .6); border: .9cqw solid #5d5552; outline: .2cqw solid #241712; outline-offset: -.2cqw;
+  background:
+    linear-gradient(transparent 0 14%, #241712 14% 14.5%, #7d7370 14.5% 16.5%, #241712 16.5% 17%, transparent 17% 82%, #241712 82% 82.5%, #7d7370 82.5% 84.5%, #241712 84.5% 85%, transparent 85%),
+    repeating-linear-gradient(90deg, transparent 0 2.6cqw, #241712 2.6cqw 2.75cqw, #8d827e 2.75cqw 3.1cqw, #5d5552 3.1cqw 3.4cqw, #241712 3.4cqw 3.55cqw); }
+.zu .gitter { transform: none; }
+.punkteliste { width: 46cqw; right: 17%; top: 50%; transform: translateY(-50%); }
+.punkteliste table { width: 100%; border-collapse: collapse; text-align: left; }
+.punkteliste td { padding: .25cqw 0; border-bottom: 1px dashed #b98c55; }
+.punkteliste td:last-child { text-align: right; font-weight: bold; font-variant-numeric: tabular-nums; }
+.punkteliste .summe td { font-size: 1.25em; font-weight: bold; color: #7a1f12; border: 0; }
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px), (pointer: coarse) and (orientation: portrait) and (max-width: 600px) {
+  .kasten { padding: 6px 10px; font-size: 12px; line-height: 1.2; }
+  .kasten h1 { font-size: 17px; }
+  .kasten .gross { font-size: 15px; padding: 5px 14px; }
+  .kasten p { margin-bottom: 4px; }
+  .punkteliste { width: 54cqw; right: 14%; }
+  .leiste .weiter { font-size: 13px; }
+  .person::after { width: 14px; height: 14px; margin: -7px; border-width: 3px; }
+}

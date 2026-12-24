@@ -171,4 +171,43 @@ const SZENEN = {
     ],
     geschuetzt: [],
   },
+  // Das Finale: Jeder Gauner muss mehrmals getroffen werden, siehe finale.js.
+  "schlucht": {
+    bild: "schlucht", freundFrei: 0,
+    held: { links: 68, hoehe: 62, nachLinks: true },
+    vorne: [
+      { bild: "schlucht-wagen", x: 18, y: 271, b: 571, h: 397, ebene: 650 },
+      { bild: "schlucht-zackenstein", x: 598, y: 359, b: 184, h: 194, ebene: 560 },
+      { bild: "schlucht-brocken", x: 798, y: 412, b: 125, h: 79, ebene: 490 },
+      { bild: "schlucht-stein-hinten", x: 1024, y: 380, b: 119, h: 73, ebene: 452 },
+      { bild: "schlucht-platte", x: 1032, y: 468, b: 203, h: 95, ebene: 562 },
+      { bild: "schlucht-flachstein", x: 0, y: 732, b: 488, h: 231, ebene: 962 },
+    ],
+    plaetze: [
+      { x: 308, y: 600, h: 350 }, { x: 590, y: 645, h: 300 }, { x: 230, y: 870, h: 370 },
+      { x: 240, y: 145, h: 140 }, { x: 555, y: 265, h: 135 },
+      { x: 708, y: 520, h: 250 }, { x: 860, y: 470, h: 160 }, { x: 1085, y: 440, h: 140 }, { x: 1120, y: 535, h: 175 },
+      { x: 880, y: 625, h: 230 }, { x: 780, y: 780, h: 350 }, { x: 590, y: 900, h: 410 }, { x: 930, y: 930, h: 410 },
+    ],
+    sachen: [
+      { x: 160, y: 335, rx: 62, ry: 48, farbe: "#8a5b33" },
+      { x: 440, y: 393, rx: 58, ry: 40, farbe: "#8a5b33" },
+      { x: 378, y: 665, rx: 72, ry: 32, farbe: "#8a5b33" },
+    ],
+    geschuetzt: [],
+  },
+  // Das Bonusspiel: Dosen, Rosen und Zielscheibe stehen in schiessbude.js.
+  "schiessbude": {
+    bild: "schiessbude-leer", freundFrei: 0, plaetze: [],
+    sachen: [
+      { x: 112, y: 395, rx: 22, ry: 52, farbe: "#ffe9a8", dunkel: true },
+      { x: 1445, y: 395, rx: 22, ry: 52, farbe: "#ffe9a8", dunkel: true },
+    ],
+    geschuetzt: [
+      { x: 200, y: 450, rx: 75, ry: 65, warnung: "He! Nicht auf den Budenmann!" },
+      { x: 200, y: 630, rx: 155, ry: 145, warnung: "He! Nicht auf den Budenmann!" },
+      { x: 210, y: 865, rx: 120, ry: 115 }, { x: 465, y: 860, rx: 130, ry: 115 },
+    ],
+    warnung: "He! Die Kinder spielen doch nur!",
+  },
 };

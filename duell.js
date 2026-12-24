@@ -75,3 +75,4 @@ function duellStatistik() {
   const d = duell, z = zaehler, beste = d.beste < Infinity ? ` Schnellster Treffer: ${d.beste.toFixed(1).replace(".", ",")} Sekunden.` : "";
   return `Duelle gewonnen: ${d.gewonnen} von ${d.runde}.${beste} Störenfriede erwischt: ${z.gauner + z.flaschen - d.gewonnen}. Zu früh geschossen: ${d.zuFrueh}.`;
 }
+const REGIE = { start: duellStart, takt: duellTakt, statistik: duellStatistik };

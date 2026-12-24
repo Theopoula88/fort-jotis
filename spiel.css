@@ -75,6 +75,21 @@ button:focus-visible, a:focus-visible { outline: 3px solid #d9892b; outline-offs
 @keyframes flug { to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
 @keyframes hoch { 60% { opacity: 1; } to { top: calc(var(--oben) - 9cqw); opacity: 0; } }
 
+/* Finale: sechs Steckbriefe zählen mit. */
+#steckbriefe { position: absolute; top: 1%; left: 50%; transform: translateX(-50%); display: flex; gap: .6cqw; z-index: 2050; pointer-events: none; }
+#steckbriefe div { width: 6.4cqw; padding: .4cqw .2cqw .3cqw; text-align: center; background: #f3dfb4; border: .2cqw solid #6b3f1f; border-radius: .4cqw; font-size: max(1.2cqw, 9px); line-height: 1.1; color: #7a1f12; }
+#steckbriefe img { display: block; height: 6cqw; margin: 0 auto .2cqw; }
+#steckbriefe .gefasst { background: #8f2616; color: #fff1cf; }
+#steckbriefe .gefasst img { filter: grayscale(1) opacity(.55); }
+
+/* Schießbude */
+.dose { position: absolute; background-image: url("bilder/schiessbude.webp"); border-radius: 12% / 8%; }
+.dose.faellt { animation: dose .7s ease-in forwards; z-index: 5; }
+@keyframes dose { 20% { transform: translate(calc(var(--x) * .3), -2cqw) rotate(calc(var(--r) * .2)); } 90% { opacity: 1; } to { transform: translate(var(--x), 26cqw) rotate(var(--r)); opacity: 0; } }
+.rose { position: absolute; transform-origin: 50% 100%; }
+.scheibe { position: absolute; width: 7.4cqw; height: 7.4cqw; transform: translate(-50%, -50%); border-radius: 50%; }
+.scheibe.an { box-shadow: 0 0 0 .6cqw #ffd84a, 0 0 3cqw 1.4cqw #ffd84a; background: rgba(255, 236, 140, .35); }
+
 .meldung {
   position: absolute; left: 50%; bottom: 1.5%; transform: translateX(-50%); margin: 0; padding: .5cqw 1.6cqw; pointer-events: none; z-index: 2200;
   background: #8f2616; color: #fff1cf; border: .3cqw solid #3b1d0d; border-radius: .6cqw; font-weight: bold; font-size: max(1.9cqw, 13px); white-space: nowrap;
@@ -87,9 +102,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid #d9892b; outline-offs
   background: #f3dfb4; border: .4cqw solid #6b3f1f; border-radius: .8cqw; box-shadow: 0 0 0 100cqw rgba(30, 14, 5, .55);
 }
 .tafel h1 { margin: 0; color: #7a1f12; font-size: 4.6cqw; line-height: 1.1; }
+.tafel h1.lang { font-size: 3.5cqw; }
 .tafel p { margin: .8cqw 0; }
 .regeln { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
 .regeln img { height: 17cqw; }
+.regeln.drei { grid-template-columns: repeat(3, 1fr); }
+.regeln.drei img { height: 9cqw; }
 .regeln p { margin: .3cqw 0; }
 .gross { font-weight: bold; font-size: 2.6cqw; padding: .9cqw 2.6cqw; color: #fff1cf; background: #8f2616; border: .4cqw solid #3b1d0d; border-radius: .8cqw; }
 .gross:hover { background: #ad3320; }
@@ -104,7 +122,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #d9892b; outline-offs
   .buehne.laeuft { overflow: hidden; }
   body { justify-content: flex-start; }
   .tafel { top: 0; transform: translateX(-50%); width: 94vw; font-size: 15px; padding: 14px; box-shadow: none; }
-  .tafel h1 { font-size: 26px; }
+  .tafel h1, .tafel h1.lang { font-size: 26px; }
   .tafel p { margin: 7px 0; }
   .regeln img { height: 110px; }
   .gross { font-size: 20px; padding: 10px 24px; }
@@ -121,15 +139,17 @@ button:focus-visible, a:focus-visible { outline: 3px solid #d9892b; outline-offs
   body { --lang: 100vw; --kurz: 100dvh; width: var(--lang); height: var(--kurz); min-height: 0; flex-direction: row; justify-content: center; overflow: hidden; }
   .leiste { width: 104px; height: 100%; min-height: 0; padding: 8px 6px; flex-flow: column nowrap; justify-content: space-between; gap: 6px; font-size: 15px; text-align: center; }
   .leiste button, .zurueck { padding: 4px 8px; }
-  .leiste .weiter { white-space: normal; padding: 5px 8px; }
+  .leiste .weiter { white-space: normal; padding: 5px 6px; font-size: 14px; }
   .szenenname { display: none; }
   .buehne { width: min(var(--lang) - 104px, var(--kurz) * 1.5); flex: none; overflow: hidden; }
   .tafel { top: 50%; transform: translate(-50%, -50%); width: 97%; max-height: 97%; overflow-y: auto; padding: 8px 12px; font-size: 13px; line-height: 1.25; }
-  .tafel h1 { font-size: 21px; }
+  .tafel h1, .tafel h1.lang { font-size: 21px; }
   .tafel p { margin: 5px 0; }
   .regeln { gap: 10px; }
   .regeln > div { display: flex; align-items: center; gap: 8px; text-align: left; }
   .regeln img { height: 74px; }
+  .regeln.drei > div { display: block; text-align: center; }
+  .regeln.drei img { height: 48px; }
   .gross { font-size: 17px; padding: 7px 20px; }
   .stufen { gap: 14px; }
   .ergebnis b { font-size: 32px; }

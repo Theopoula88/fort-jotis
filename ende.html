@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Ende der Bande</title>
+<link rel="stylesheet" href="spiel.css?v=11">
+<link rel="stylesheet" href="geschichte.css?v=11">
+</head>
+<body>
+<header class="leiste">
+  <a class="zurueck" href="auswahl.html?v=11">Spiel&shy;auswahl</a>
+  <span>Punkte <b id="punkte">0</b></span>
+  <a class="weiter" href="schiessbude.html?v=11">Zur Schießbude</a>
+</header>
+<main class="buehne">
+  <section class="bild" id="knast" style="background-image:url(bilder/sheriff-innen.webp)">
+    <img src="bilder/gauner-1.webp" alt="" style="left:40.66%;top:35.16%;width:8.53%">
+    <img src="bilder/gauner-4-ohne-flasche.webp" alt="" style="left:50.41%;top:35.16%;width:7.90%">
+    <img src="bilder/gauner-2.webp" alt="" style="left:58.79%;top:36.13%;width:9.37%">
+    <img src="bilder/gauner-5-ohne-flasche.webp" alt="" style="left:41.26%;top:41.21%;width:11.88%">
+    <img src="bilder/gauner-3.webp" alt="" style="left:51.05%;top:41.50%;width:10.54%">
+    <img src="bilder/gauner-6-ohne-flasche.webp" alt="" style="left:60.34%;top:41.50%;width:9.52%">
+    <div class="zelle"><div class="gitter"></div></div>
+    <img src="bilder/cowboy-vorne.webp" alt="Der gute Cowboy" style="left:69%;bottom:0;height:68%;z-index:10">
+    <div class="kasten unten" style="left:36%">
+      <h1>Hinter Gittern!</h1>
+      <p>Alle sechs Gauner sitzen, die Flaschen sind ihnen abgenommen, und diesmal bleibt die Tür zu. Der Sheriff kann wieder in Ruhe schreiben.</p>
+      <button type="button" class="gross" id="weiter">Weiter</button>
+    </div>
+  </section>
+  <section class="bild" id="fest" style="background-image:url(bilder/stadt-belebt.webp)" hidden>
+    <img src="bilder/cowboy-vorne.webp" alt="Der gute Cowboy" style="left:5%;bottom:0;height:72%">
+    <div class="kasten punkteliste">
+      <h1>Fort Jotis feiert!</h1>
+      <p>Der Cowboy hat sein Pferd zurück. Zum Dank ernennt ihn die Stadt zum <b id="rang"></b>.</p>
+      <table id="liste"></table>
+      <p></p>
+      <a class="gross" href="schiessbude.html?v=11">Zur Schießbude</a>
+    </div>
+  </section>
+</main>
+<script src="punktestand.js?v=11"></script>
+<script>
+const $ = id => document.getElementById(id);
+const NAMEN = { "hinter-gittern": "Hinter Gittern", bankraub: "Bankraub", schwingtuer: "Schwingtür des Schreckens", krawall: "Krawall im Saloon", bahnhof: "Überfall auf Gleis 1", duell: "Zwölf Uhr mittags", schlucht: "Die Schlucht der sechs Gauner", schiessbude: "Die Schießbude" };
+const stand = Punktestand.lesen(), summe = Punktestand.summe();
+$("punkte").textContent = summe;
+$("rang").textContent = summe >= 25000 ? "Helden von Fort Jotis" : summe >= 10000 ? "Sheriff ehrenhalber" : "Hilfssheriff";
+function zeile(name, punkte, klasse) {
+  const tr = $("liste").insertRow(); tr.className = klasse ?? "";
+  tr.insertCell().textContent = name; tr.insertCell().textContent = punkte ?? "nicht gespielt";
+}
+for (const [k, name] of Object.entries(NAMEN)) if (k !== "schiessbude" || k in stand) zeile(name, stand[k]);
+zeile("Zusammen", summe, "summe");
+setTimeout(() => $("knast").classList.add("zu"), 900);     // Das Gitter fällt zu.
+$("weiter").addEventListener("click", () => { $("knast").hidden = true; $("fest").hidden = false; });
+</script>
+</body>
+</html>
