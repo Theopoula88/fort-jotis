@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel aussuchen</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 20px; color: #fff1cf;
+    font-family: Rockwell, "Roboto Slab", Georgia, serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(16px, 4vh, 44px);
+    /* Rote Bretterwand */
+    background:
+      linear-gradient(rgba(20, 6, 3, .1), rgba(20, 6, 3, .55)),
+      repeating-linear-gradient(90deg, #2c0d08 0 3px, #7c2a1e 3px 6px, #6b2218 6px 88px, #2c0d08 88px 91px, #74271b 91px 170px);
+  }
+  h1 { margin: 0; font-size: clamp(28px, 4.6vw, 58px); text-align: center; text-shadow: 3px 3px 0 #2c0d08; }
+  nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 2.4vw, 36px); width: min(1340px, 100%); align-items: end; }
+  nav a { display: flex; flex-direction: column; align-items: center; color: #3b1d0d; text-decoration: none; }
+  nav img { height: min(38vh, 23vw); max-width: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(8px 8px 5px rgba(20, 6, 3, .6)); transform-origin: 50% 0; transition: transform .25s; }
+  nav a:hover img, nav a:focus-visible img { transform: rotate(-3deg) scale(1.05); }
+  /* Holzschild an zwei Schnüren */
+  .schild {
+    position: relative; width: 100%; margin-top: 26px; padding: 12px 10px; text-align: center; min-height: 104px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: repeating-linear-gradient(#e2bb7d 0 30px, #cfa463 30px 32px); border: 4px solid #6b3f1f; border-radius: 6px; box-shadow: 5px 6px 0 rgba(20, 6, 3, .55);
+  }
+  .schild::before { content: ""; position: absolute; top: -26px; left: 24%; right: 24%; height: 24px; border: solid #d9b98a; border-width: 0 3px; }
+  .schild b { font-size: clamp(16px, 1.8vw, 23px); line-height: 1.15; color: #7a1f12; }
+  .schild span { margin-top: 5px; font-size: clamp(14px, 1.3vw, 17px); }
+  nav a:hover .schild { background: #f3dfb4; }
+  a:focus-visible { outline: 4px solid #fff1cf; outline-offset: 6px; }
+  .stand { margin: 0; font-size: 20px; }
+  .start { color: #fff1cf; font-size: 18px; }
+  @media (max-width: 760px) {
+    nav { grid-template-columns: 1fr 1fr; }
+    nav img { height: 24vh; }
+  }
+</style>
+</head>
+<body>
+<h1>Wohin soll es gehen?</h1>
+<p class="stand">Dein Punktestand: <b id="stand">0</b></p>
+<nav aria-label="Spiele">
+  <a href="hinter-gittern.html?v=8"><img src="bilder/schild-uhr.webp" alt=""><div class="schild"><b>Hinter Gittern</b><span>Hier geht es zum Sheriff</span></div></a>
+  <a href="bankraub.html?v=8"><img src="bilder/schild-wanted.webp" alt=""><div class="schild"><b>Bankraub</b><span>Hier geht es zur Bank</span></div></a>
+  <a href="schwingtuer.html?v=8"><img src="bilder/schild-schwingtuer.webp" alt=""><div class="schild"><b>Schwingtür des Schreckens</b><span>Hier geht es vor den Saloon</span></div></a>
+  <a href="krawall.html?v=8"><img src="bilder/schild-flaschen.webp" alt=""><div class="schild"><b>Krawall im Saloon</b><span>Hier geht es zur Theke</span></div></a>
+  <a href="bahnhof.html?v=8"><img src="bilder/schild-bahnhof.webp" alt=""><div class="schild"><b>Überfall auf Gleis 1</b><span>Hier geht es zum Bahnhof</span></div></a>
+</nav>
+<a class="start" href="index.html?v=8">Zum Startbild</a>
+<script src="punktestand.js?v=8"></script>
+<script>document.getElementById("stand").textContent = Punktestand.summe();</script>
+</body>
+</html>

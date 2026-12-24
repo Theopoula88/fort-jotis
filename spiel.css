@@ -1,0 +1,107 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100vh; background: #2b170c; color: #3b1d0d;
+  font-family: Rockwell, "Roboto Slab", Georgia, serif;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.leiste {
+  width: min(100vw, calc((100vh - 52px) * 1.5)); height: 52px; padding: 0 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  color: #f3dfb4; font-size: clamp(14px, 2.4vw, 20px);
+}
+.leiste b { font-size: 1.3em; color: #fff1cf; font-variant-numeric: tabular-nums; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #d9892b; outline-offset: 3px; }
+.leiste button { background: none; color: inherit; border: 2px solid #8a5b33; border-radius: 6px; padding: 5px 10px; }
+
+.zurueck { color: inherit; border: 2px solid #8a5b33; border-radius: 6px; padding: 5px 12px; text-decoration: none; }
+.zurueck:hover { background: #5b3a20; }
+.weiter { color: #fff1cf; background: #8f2616; border: 2px solid #c98a4a; border-radius: 6px; padding: 5px 12px; text-decoration: none; font-weight: bold; white-space: nowrap; }
+.weiter:hover { background: #ad3320; }
+.stufen { display: flex; justify-content: center; gap: 2cqw; }
+
+/* Die Bühne behält die Form des Bildes, damit nichts abgeschnitten wird. */
+.buehne {
+  position: relative; width: min(100vw, calc((100vh - 52px) * 1.5)); aspect-ratio: 3 / 2;
+  container-type: inline-size; overflow: hidden;
+  background: center / 100% 100% no-repeat;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.buehne.laeuft {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23fff1cf' stroke-width='6'%3E%3Ccircle cx='24' cy='24' r='14'/%3E%3Cpath d='M24 2v14M24 32v14M2 24h14M32 24h14'/%3E%3C/g%3E%3Cg fill='none' stroke='%23a31d10' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='14'/%3E%3Cpath d='M24 2v14M24 32v14M2 24h14M32 24h14'/%3E%3C/g%3E%3C/svg%3E") 24 24, crosshair;
+}
+.buehne img { pointer-events: none; -webkit-user-drag: none; }
+
+/* Pappaufsteller: liegen flach und klappen um die untere Kante hoch. */
+.gauner {
+  position: absolute; transform-origin: 50% 100%;
+  transform: perspective(90cqw) rotateX(-90deg); transition: transform .22s cubic-bezier(.3, 1.5, .6, 1);
+}
+.gauner.steht { transform: perspective(90cqw) rotateX(0deg); }
+.gauner.faellt { transition: transform .3s ease-in; }
+.gauner img { display: block; width: 100%; height: 100%; filter: drop-shadow(.5cqw .4cqw .2cqw rgba(30, 12, 4, .5)); }
+
+.vorne { position: absolute; }
+.fluegel { transform: perspective(30cqw) rotateY(0deg); transition: transform .5s cubic-bezier(.3, 2.2, .5, .8); }
+.links { transform-origin: 0 50%; }
+.rechts { transform-origin: 100% 50%; }
+.links.offen { transform: perspective(30cqw) rotateY(-72deg); transition: transform .2s ease-out; }
+.rechts.offen { transform: perspective(30cqw) rotateY(72deg); transition: transform .2s ease-out; }
+
+.held { position: absolute; bottom: 0; z-index: 2000; transform-origin: 30% 100%; }
+.held.schuss { animation: rueckstoss .16s; }
+@keyframes rueckstoss { 40% { transform: rotate(-3deg) translateX(-.5cqw); } }
+
+#effekte { position: absolute; inset: 0; pointer-events: none; z-index: 2100; }
+.loch {
+  position: absolute; width: 1.1cqw; height: 1.1cqw; margin: -.55cqw; border-radius: 50%;
+  background: radial-gradient(#0d0603 45%, #4a2a14 50%, rgba(243, 223, 180, .8) 62%, transparent 70%);
+}
+.blitz { position: absolute; width: 5cqw; height: 5cqw; margin: -2.5cqw; border-radius: 50%; background: radial-gradient(#fff6c8, #ffb52e 40%, transparent 70%); animation: weg .15s forwards; }
+.scherbe { position: absolute; width: 1cqw; height: 1.3cqw; clip-path: polygon(50% 0, 100% 70%, 20% 100%); animation: flug .7s ease-in forwards; }
+.aus { position: absolute; border-radius: 45%; background: radial-gradient(rgba(20, 9, 3, .85) 45%, transparent 72%); }
+.zahl { position: absolute; transform: translate(-50%, -50%); font-weight: bold; font-size: max(3cqw, 16px); color: #fff1cf; -webkit-text-stroke: .7cqw #4a1b0c; paint-order: stroke; white-space: nowrap; animation: hoch 1s forwards; }
+.zahl.minus { color: #ff9d86; }
+@keyframes weg { to { opacity: 0; } }
+@keyframes flug { to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+@keyframes hoch { 60% { opacity: 1; } to { top: calc(var(--oben) - 9cqw); opacity: 0; } }
+
+.meldung {
+  position: absolute; left: 50%; top: 3%; transform: translateX(-50%); margin: 0; padding: .8cqw 2cqw; z-index: 2200;
+  background: #8f2616; color: #fff1cf; border: .3cqw solid #3b1d0d; border-radius: .6cqw; font-weight: bold; font-size: max(2.4cqw, 14px); white-space: nowrap;
+}
+.meldung:empty { display: none; }
+
+.tafel {
+  position: absolute; z-index: 3000; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 62%; padding: 2cqw 3cqw; text-align: center; font-size: 1.9cqw; line-height: 1.35;
+  background: #f3dfb4; border: .4cqw solid #6b3f1f; border-radius: .8cqw; box-shadow: 0 0 0 100cqw rgba(30, 14, 5, .55);
+}
+.tafel h1 { margin: 0; color: #7a1f12; font-size: 4.6cqw; line-height: 1.1; }
+.tafel p { margin: .8cqw 0; }
+.regeln { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
+.regeln img { height: 17cqw; }
+.regeln p { margin: .3cqw 0; }
+.gross { font-weight: bold; font-size: 2.6cqw; padding: .9cqw 2.6cqw; color: #fff1cf; background: #8f2616; border: .4cqw solid #3b1d0d; border-radius: .8cqw; }
+.gross:hover { background: #ad3320; }
+.ergebnis b { font-size: 6cqw; color: #7a1f12; line-height: 1; }
+.tafel a { display: inline-block; color: #6b1a0e; margin-left: 1cqw; }
+.tafel a.gross { color: #fff1cf; text-decoration: none; margin-left: 0; }
+.nebenbei { margin-left: 1cqw; padding: .6cqw 1.4cqw; color: #6b1a0e; background: none; border: 2px solid #6b3f1f; border-radius: 6px; }
+
+@media (max-width: 800px) {
+  /* Auf kleinen Bildschirmen wird die Tafel größer als das Bild, damit man sie lesen kann. */
+  .buehne { overflow: visible; }
+  .buehne.laeuft { overflow: hidden; }
+  body { justify-content: flex-start; }
+  .tafel { top: 0; transform: translateX(-50%); width: 94vw; font-size: 15px; padding: 14px; box-shadow: none; }
+  .tafel h1 { font-size: 26px; }
+  .tafel p { margin: 7px 0; }
+  .regeln img { height: 110px; }
+  .gross { font-size: 20px; padding: 10px 24px; }
+  .ergebnis b { font-size: 40px; }
+  .szenenname { display: none; }
+  .leiste { height: auto; min-height: 52px; padding: 8px 10px; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .held.schuss { animation: none; } }

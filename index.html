@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showdown in Fort Jotis</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #2b170c; color: #3b1d0d;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Rockwell, "Roboto Slab", Georgia, serif;
+  }
+  /* Die Bühne behält immer die Form des Bildes, damit nichts abgeschnitten wird. */
+  .buehne {
+    position: relative; width: min(100vw, 150vh); aspect-ratio: 3 / 2;
+    container-type: inline-size;
+    background: url("bilder/strasse.webp") center / 100% 100%;
+  }
+  h1 {
+    position: absolute; top: 4%; left: 25%; width: 48%; margin: 0;
+    text-align: center; line-height: 1; color: #7a1f12; font-size: 6.4cqw;
+    text-shadow: 0 0 .5cqw #fff1cf, 0 0 1cqw #fff1cf, .25cqw .25cqw 0 #fff1cf;
+  }
+  h1 small { display: block; font-size: 3cqw; color: #3b1d0d; margin-bottom: .6cqw; }
+  .cowboy { position: absolute; left: 50%; bottom: 2%; height: 67%; transform: translateX(-50%); }
+  .tafel {
+    position: absolute; left: 3%; bottom: 4%; width: 35%; padding: 1.6cqw 2cqw;
+    background: #f3dfb4; border: .4cqw solid #6b3f1f; border-radius: .6cqw;
+    box-shadow: .5cqw .5cqw 0 rgba(43, 23, 12, .5); font-size: 1.6cqw; line-height: 1.4;
+  }
+  .tafel p { margin: 0 0 .8em; }
+  .tafel p:last-child { margin: 0; }
+  .start { position: absolute; right: 5%; bottom: 5%; width: 25%; text-align: center; }
+  .knopf {
+    display: inline-block; text-decoration: none; font-weight: bold; font-size: 2.6cqw; padding: 1.2cqw 2.4cqw; cursor: pointer;
+    color: #fff1cf; background: #8f2616; border: .4cqw solid #3b1d0d; border-radius: .8cqw;
+    box-shadow: 0 .5cqw 0 #3b1d0d;
+  }
+  .knopf:hover { background: #ad3320; }
+  .knopf:focus-visible { outline: 4px solid #fff1cf; outline-offset: 3px; }
+  .auf { font-weight: bold; color: #7a1f12; }
+  .aussuchen { display: block; margin: 1.6cqw auto 0; width: fit-content; padding: .3cqw 1.2cqw; font-size: max(1.8cqw, 15px); font-weight: bold; color: #3b1d0d; background: #f3dfb4; border: .25cqw solid #6b3f1f; border-radius: .5cqw; }
+  /* Auf dem Handy im Hochformat stehen Text und Knopf unter dem Bild. */
+  @media (max-aspect-ratio: 1 / 1) {
+    body { align-items: flex-start; }
+    .buehne { background-size: 100% auto; background-position: top; background-repeat: no-repeat; width: 100vw; aspect-ratio: auto; padding: 69cqw 0 5vw; padding-top: 69vw; }
+    h1 { top: 2vw; }
+    .cowboy { top: 19vw; bottom: auto; height: 46vw; }
+    .tafel, .start { position: static; width: auto; margin: 0 5vw; }
+    .tafel { font-size: 17px; padding: 16px; }
+    .buehne { display: flex; flex-direction: column; }
+    .start { order: 1; margin: 14px 5vw; }
+    .tafel { order: 2; }
+    .aussuchen { font-size: 17px; margin-top: 14px; padding: 8px 16px; }
+    .knopf { font-size: 22px; padding: 14px 28px; }
+  }
+</style>
+</head>
+<body>
+<main class="buehne">
+  <h1><small>Showdown in</small>Fort Jotis</h1>
+  <img class="cowboy" src="bilder/cowboy-vorne.webp" alt="Der gute Cowboy">
+  <section class="tafel">
+    <p>Die Bande hat dem Cowboy bei einem Raubzug sein Pferd gestohlen. Mit der Postkutsche ist er ihr bis nach Fort Jotis gefolgt.</p>
+    <p>Doch die Gauner sind schon am Werk: Erst holen sie ihren Freund aus dem Knast. Dann sind die Bank, der Saloon und der Zug auf Gleis 1 dran. Danach wollen sie durch den Big Micks Canyon nach Dusty Town verschwinden.</p>
+    <p><a class="auf" href="hinter-gittern.html?v=8">Halte sie auf!</a></p>
+  </section>
+  <div class="start">
+    <a class="knopf" href="hinter-gittern.html?v=8">Los geht's</a>
+    <a class="aussuchen" href="auswahl.html?v=8">Spiel aussuchen</a>
+  </div>
+</main>
+<script src="punktestand.js?v=8"></script>
+<script>
+  // Ein neues Spiel beginnt mit null Punkten.
+  for (const a of document.querySelectorAll('a[href^="hinter-gittern"]')) a.addEventListener("click", () => Punktestand.loeschen());
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Überfall auf Gleis 1</title>
+<link rel="stylesheet" href="spiel.css?v=8">
+</head>
+<body data-szene="bahnhof">
+<header class="leiste">
+  <a class="zurueck" href="auswahl.html?v=8">Zurück</a>
+  <span>Punkte <b id="punkte">0</b></span>
+  <span class="szenenname">Überfall auf Gleis 1</span>
+  <span>Zeit <b id="zeit">45</b></span>
+  <button type="button" id="ton" aria-pressed="true">Ton an</button>
+  <a class="weiter" href="index.html?v=8">Zum Startbild</a>
+</header>
+<main class="buehne" id="buehne">
+  <div id="ziele"></div>
+  <img class="held" id="held" src="bilder/cowboy-schiesst.webp" alt="">
+  <div id="effekte"></div>
+  <p class="meldung" id="meldung" role="status"></p>
+
+  <section class="tafel" id="anfang">
+    <h1>Überfall auf Gleis 1</h1>
+    <p>Kikis Golden Valley: Der Zug Nummer 42 rollt ein, und die Bande lauert schon hinter den Kisten, auf der Lok und auf den Dächern.</p>
+    <div class="regeln">
+      <div><img src="bilder/gauner-2.webp" alt="Gauner mit Waffe im Anschlag"><p><b>Waffe im Anschlag</b><br>Umschießen: 100 Punkte</p></div>
+      <div><img src="bilder/gauner-5.webp" alt="Gauner mit Flasche"><p><b>Flasche in der Hand</b><br>Nur die Flasche treffen: 150 Punkte<br>Den Gauner treffen: 50 Punkte Abzug</p></div>
+    </div>
+    <p>Bahnhofsuhr, Lampen, Glocke und die drei beschrifteten Kisten bringen je 50 Punkte. Wer Reisende, das Pferd oder den Hund trifft, verliert 50 Punkte.</p>
+    <div class="stufen">
+      <button type="button" class="gross" id="start">Normal</button>
+      <button type="button" class="gross" id="schnell">Schnell</button>
+    </div>
+  </section>
+
+  <section class="tafel" id="ende" hidden>
+    <h1>Entwischt!</h1>
+    <p>Die Bande ist im Dampf der Lok verschwunden. Doch um zwölf Uhr mittags will sie den Cowboy auf der Hauptstraße treffen.</p>
+    <p class="ergebnis"><b id="endpunkte">0</b> Punkte <span id="stufe"></span></p>
+    <p><strong>Zusammen bis jetzt: <span id="zusammen">0</span> Punkte</strong></p>
+    <p id="statistik"></p>
+    <button type="button" class="gross" id="nochmal">Nochmal</button>
+    <a href="index.html?v=8">Zum Startbild</a>
+  </section>
+</main>
+<script src="punktestand.js?v=8"></script>
+<script src="gauner-daten.js?v=8"></script>
+<script src="szenen.js?v=8"></script>
+<script src="spiel.js?v=8"></script>
+</body>
+</html>
