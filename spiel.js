@@ -1,6 +1,6 @@
 // Der Ablauf für alle Schießszenen. Welche Szene läuft, steht in der Seite bei data-szene, die Orte stehen in szenen.js.
 const BREITE = 1536, HOEHE = 1024;
-const SPIELZEIT = 45;        // Sekunden
+const SPIELZEIT = 90;        // Sekunden, also 1 Minute 30
 // Die zwei Stufen: Bei "Schnell" bleiben die Gauner kürzer stehen, kommen schneller nach und sind mehr auf einmal.
 const STUFEN = {
   normal: { name: "Normal", stehen: 1, pause: 1, zugleich: 3 },
@@ -9,6 +9,8 @@ const STUFEN = {
 const PUNKTE = { gauner: 100, flasche: 150, abzug: -50, sache: 50 };
 
 const NAME = document.body.dataset.szene, SZENE = SZENEN[NAME];
+
+const HOCHKANT = matchMedia("(pointer: coarse) and (orientation: portrait) and (max-width: 600px)");
 
 const $ = id => document.getElementById(id);
 const buehne = $("buehne"), ziele = $("ziele"), effekte = $("effekte");
@@ -47,6 +49,15 @@ function geraeusch(art) {
       ton.type = "sawtooth"; ton.frequency.setValueAtTime(260, t); ton.frequency.linearRampToValueAtTime(420, t + .18); ton.frequency.linearRampToValueAtTime(300, t + .35);
       leise.gain.setValueAtTime(.05, t); leise.gain.linearRampToValueAtTime(0, t + .35);
       ton.connect(leise).connect(audio.destination); ton.start(t); ton.stop(t + .35);
+      return;
+    }
+    if (art === "glocke" || art === "zieh") {
+      const t = audio.currentTime, lang = art === "glocke" ? 1.6 : .25;
+      for (const [hz, laut] of art === "glocke" ? [[392, .3], [784, .14], [1080, .08]] : [[880, .25]]) {
+        const ton = audio.createOscillator(), leise = audio.createGain();
+        ton.frequency.value = hz; leise.gain.setValueAtTime(laut, t); leise.gain.exponentialRampToValueAtTime(.001, t + lang);
+        ton.connect(leise).connect(audio.destination); ton.start(t); ton.stop(t + lang);
+      }
       return;
     }
     const [dauer, frequenz, filterart, laut] = {
@@ -128,7 +139,10 @@ function schuss(e) {
   if (!laeuft || e.button > 0) return;
   e.preventDefault();
   const r = buehne.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width * BREITE, y = (e.clientY - r.top) / r.height * HOEHE;
+  // Am hochkant gehaltenen Handy liegt das Spiel um 90 Grad gedreht, siehe spiel.css.
+  const [x, y] = HOCHKANT.matches
+    ? [(e.clientY - r.top) / r.height * BREITE, (r.right - e.clientX) / r.width * HOEHE]
+    : [(e.clientX - r.left) / r.width * BREITE, (e.clientY - r.top) / r.height * HOEHE];
   geraeusch("schuss"); effekt("blitz", x, y, 150);
   const held = $("held"); held.classList.remove("schuss"); held.getBoundingClientRect(); held.classList.add("schuss");
   zaehler.schuesse++;
@@ -136,18 +150,19 @@ function schuss(e) {
   // Wer weiter vorne steht, wird zuerst getroffen.
   for (const g of [...gauner].sort((a, b) => b.platz.y - a.platz.y)) {
     const u = (x - g.platz.x + g.b / 2) / g.b, v = (y - g.platz.y + g.platz.h) / g.platz.h;
-    if (!g.aktiv || u < 0 || u >= 1 || v < 0 || v >= 1) continue;
-    const f = g.daten.flasche;
+    if (!(g.aktiv || g.ruecken) || u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+    const f = g.daten.flasche, maske = g.daten.maske;
+    const figur = q => maske[Math.floor(v * maske.length)][Math.min(23, Math.floor(q * maske[0].length))] === "1";
+    if (g.ruecken) { if (!figur(1 - u)) continue; return duellZuFrueh(x, y); }   // Die Rückseite ist seitenverkehrt.
     if (f && u >= f[0] && u <= f[2] && v >= f[1] && v <= f[3]) {
       g.bild.src = `bilder/gauner-${g.nr}-ohne-flasche.webp`;
-      geraeusch("glas"); scherben(x, y, "#c9a227"); werte(PUNKTE.flasche, x, y); zaehler.flaschen++;
+      geraeusch("glas"); scherben(x, y, "#c9a227"); werte(PUNKTE.flasche, x, y); zaehler.flaschen++; g.richtig = true;
       return klappUm(g, 550);
     }
-    const maske = g.daten.maske;
-    if (maske[Math.floor(v * maske.length)][Math.floor(u * maske[0].length)] !== "1") continue;
+    if (!figur(u)) continue;
     geraeusch("pappe");
-    if (f) { werte(PUNKTE.abzug, x, y); zaehler.falsch++; melde("Nur die Flasche!", 1.5); }
-    else { werte(PUNKTE.gauner, x, y); zaehler.gauner++; }
+    if (f) { werte(PUNKTE.abzug, x, y); zaehler.falsch++; }
+    else { werte(PUNKTE.gauner, x, y); zaehler.gauner++; g.richtig = true; }
     return klappUm(g);
   }
   const drin = s => ((x - s.x) / s.rx) ** 2 + ((y - s.y) / s.ry) ** 2 <= 1;
@@ -170,7 +185,13 @@ function takt(jetzt) {
   if (!laeuft) return;
   const dt = Math.min(.1, (jetzt - letzterTakt) / 1000); letzterTakt = jetzt;   // Im Hintergrund steht die Uhr still.
   zeit -= dt; naechster -= dt;
-  $("zeit").textContent = Math.max(0, Math.ceil(zeit));
+  const rest = Math.max(0, Math.ceil(zeit));
+  $("zeit").textContent = `${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, "0")}`;
+  if (SZENE.duell) {                                 // Das Duell hat seinen eigenen Ablauf, siehe duell.js.
+    if (zeit <= meldungBis) $("meldung").textContent = "";
+    duellTakt(dt);
+    return requestAnimationFrame(takt);
+  }
   if (zeit <= meldungBis) $("meldung").textContent = "";
   if (!freundFrei && zeit <= SZENE.freundFrei) {
     freundFrei = true; melde("Der sechste Gauner ist frei!", 2.5);
@@ -188,6 +209,7 @@ function start(wahl = "normal") {
   zaehler = { schuesse: 0, gauner: 0, flaschen: 0, falsch: 0, sachen: 0 };
   gauner = []; ziele.replaceChildren(); document.querySelectorAll(".offen").forEach(f => f.classList.remove("offen")); effekte.replaceChildren(); $("meldung").textContent = "";
   mitgebracht = Punktestand.summe(NAME); Punktestand.merken(NAME, 0); $("punkte").textContent = mitgebracht; $("anfang").hidden = $("ende").hidden = true;
+  if (SZENE.duell) { meldungBis = -Infinity; duellStart(wahl); }
   laeuft = true; buehne.classList.add("laeuft"); letzterTakt = performance.now(); requestAnimationFrame(takt);
 }
 function schluss() {
@@ -197,7 +219,7 @@ function schluss() {
   $("endpunkte").textContent = punkte;
   $("stufe").textContent = `auf Stufe ${stufe.name}`;
   $("zusammen").textContent = mitgebracht + punkte;
-  $("statistik").textContent = `Gauner umgeschossen: ${z.gauner}. Flaschen getroffen: ${z.flaschen}. Sachen zerschossen: ${z.sachen}. Falsch getroffen: ${z.falsch}.`;
+  $("statistik").textContent = SZENE.duell ? duellStatistik() : `Gauner umgeschossen: ${z.gauner}. Flaschen getroffen: ${z.flaschen}. Sachen zerschossen: ${z.sachen}. Falsch getroffen: ${z.falsch}.`;
   $("ende").hidden = false;
 }
 
@@ -210,3 +232,10 @@ $("ton").addEventListener("click", () => {
   tonAn = !tonAn; $("ton").textContent = tonAn ? "Ton an" : "Ton aus"; $("ton").setAttribute("aria-pressed", tonAn);
 });
 $("punkte").textContent = mitgebracht;
+// Vollbild gibt es nur, wo der Browser es erlaubt (auf dem iPhone zum Beispiel nicht).
+if (document.fullscreenEnabled) {
+  const knopf = document.createElement("button"); knopf.type = "button"; knopf.id = "vollbild"; knopf.textContent = "Vollbild";
+  knopf.addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}));
+  document.addEventListener("fullscreenchange", () => { knopf.textContent = document.fullscreenElement ? "Vollbild aus" : "Vollbild"; });
+  $("ton").after(knopf);
+}

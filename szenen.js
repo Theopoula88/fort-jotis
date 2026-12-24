@@ -8,7 +8,7 @@
 // freundFrei: so viele Sekunden vor Schluss kommt der sechste Gauner dazu (0 = von Anfang an dabei)
 const SZENEN = {
   "hinter-gittern": {
-    bild: "sheriff-innen", freundFrei: 18, freundPlatz: { x: 905, y: 690, h: 305 },
+    bild: "sheriff-innen", freundFrei: 36, freundPlatz: { x: 905, y: 690, h: 305 },
     held: { links: 25, hoehe: 68 },
     plaetze: [
       { x: 900, y: 610, h: 275 }, { x: 910, y: 745, h: 325 }, { x: 1085, y: 748, h: 325 },
@@ -142,5 +142,33 @@ const SZENEN = {
       { x: 1105, y: 440, rx: 45, ry: 88 }, { x: 1165, y: 445, rx: 45, ry: 82 },
     ],
     warnung: "He! Die Reisenden haben nichts getan!",
+  },
+  // Beim Duell stehen die Gegner auf den plaetzen in der Straße. An den verstecken tauchen Störenfriede auf, siehe duell.js.
+  "duell": {
+    bild: "strasse", freundFrei: 0, duell: true,
+    held: { links: 4.6, hoehe: 68 },
+    vorne: [
+      { bild: "duell-ziegeldach", x: 425, y: 179, b: 137, h: 220, ebene: 310 },
+      { bild: "duell-gruenes-dach", x: 552, y: 298, b: 94, h: 145, ebene: 402 },
+      { bild: "duell-saloondach", x: 1127, y: 46, b: 409, h: 287, ebene: 330 },
+      { bild: "duell-balkon", x: 1102, y: 291, b: 319, h: 138, ebene: 410 },
+    ],
+    plaetze: [
+      { x: 800, y: 645, h: 210 }, { x: 900, y: 690, h: 280 }, { x: 1010, y: 735, h: 350 }, { x: 1150, y: 785, h: 420 },
+    ],
+    verstecke: [
+      { x: 485, y: 300, h: 190 }, { x: 602, y: 400, h: 175 },
+      { x: 1175, y: 312, h: 190 }, { x: 1370, y: 185, h: 170 }, { x: 1480, y: 210, h: 175 },
+      { x: 1165, y: 405, h: 160 }, { x: 1262, y: 382, h: 165 }, { x: 1370, y: 365, h: 170 },
+      { x: 1288, y: 612, h: 170 }, { x: 1105, y: 612, h: 150 }, { x: 1440, y: 765, h: 280 },
+      { x: 640, y: 625, h: 150 }, { x: 735, y: 585, h: 95 },
+    ],
+    sachen: [
+      { x: 240, y: 150, rx: 36, ry: 45, farbe: "#e0b33c" },
+      { x: 1161, y: 471, rx: 16, ry: 29, farbe: "#ffe9a8", dunkel: true },
+      { x: 1373, y: 455, rx: 18, ry: 32, farbe: "#ffe9a8", dunkel: true },
+      { x: 1478, y: 495, rx: 40, ry: 62, farbe: "#cfe3df", dunkel: true },
+    ],
+    geschuetzt: [],
   },
 };

@@ -16,9 +16,9 @@
       repeating-linear-gradient(90deg, #2c0d08 0 3px, #7c2a1e 3px 6px, #6b2218 6px 88px, #2c0d08 88px 91px, #74271b 91px 170px);
   }
   h1 { margin: 0; font-size: clamp(28px, 4.6vw, 58px); text-align: center; text-shadow: 3px 3px 0 #2c0d08; }
-  nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 2.4vw, 36px); width: min(1340px, 100%); align-items: end; }
+  nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(14px, 2.4vw, 36px); width: min(1340px, 100%); align-items: end; }
   nav a { display: flex; flex-direction: column; align-items: center; color: #3b1d0d; text-decoration: none; }
-  nav img { height: min(38vh, 23vw); max-width: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(8px 8px 5px rgba(20, 6, 3, .6)); transform-origin: 50% 0; transition: transform .25s; }
+  nav img { height: min(38vh, 19vw); max-width: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(8px 8px 5px rgba(20, 6, 3, .6)); transform-origin: 50% 0; transition: transform .25s; }
   nav a:hover img, nav a:focus-visible img { transform: rotate(-3deg) scale(1.05); }
   /* Holzschild an zwei Schnüren */
   .schild {
@@ -37,20 +37,33 @@
     nav { grid-template-columns: 1fr 1fr; }
     nav img { height: 24vh; }
   }
+  /* Handy quer: alle Schilder nebeneinander */
+  @media (orientation: landscape) and (max-height: 500px) {
+    body { padding: 10px; gap: 8px; }
+    h1 { font-size: 24px; }
+    .stand, .start { font-size: 15px; }
+    nav { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    nav img { height: 32vh; }
+    .schild { min-height: 88px; padding: 6px 4px; margin-top: 18px; }
+    .schild::before { top: -20px; height: 18px; }
+    .schild b { font-size: 13px; }
+    .schild span { font-size: 11px; }
+  }
 </style>
 </head>
 <body>
 <h1>Wohin soll es gehen?</h1>
 <p class="stand">Dein Punktestand: <b id="stand">0</b></p>
 <nav aria-label="Spiele">
-  <a href="hinter-gittern.html?v=8"><img src="bilder/schild-uhr.webp" alt=""><div class="schild"><b>Hinter Gittern</b><span>Hier geht es zum Sheriff</span></div></a>
-  <a href="bankraub.html?v=8"><img src="bilder/schild-wanted.webp" alt=""><div class="schild"><b>Bankraub</b><span>Hier geht es zur Bank</span></div></a>
-  <a href="schwingtuer.html?v=8"><img src="bilder/schild-schwingtuer.webp" alt=""><div class="schild"><b>Schwingtür des Schreckens</b><span>Hier geht es vor den Saloon</span></div></a>
-  <a href="krawall.html?v=8"><img src="bilder/schild-flaschen.webp" alt=""><div class="schild"><b>Krawall im Saloon</b><span>Hier geht es zur Theke</span></div></a>
-  <a href="bahnhof.html?v=8"><img src="bilder/schild-bahnhof.webp" alt=""><div class="schild"><b>Überfall auf Gleis 1</b><span>Hier geht es zum Bahnhof</span></div></a>
+  <a href="hinter-gittern.html?v=10"><img src="bilder/schild-uhr.webp" alt=""><div class="schild"><b>Hinter Gittern</b><span>Hier geht es zum Sheriff</span></div></a>
+  <a href="bankraub.html?v=10"><img src="bilder/schild-wanted.webp" alt=""><div class="schild"><b>Bankraub</b><span>Hier geht es zur Bank</span></div></a>
+  <a href="schwingtuer.html?v=10"><img src="bilder/schild-schwingtuer.webp" alt=""><div class="schild"><b>Schwingtür des Schreckens</b><span>Hier geht es vor den Saloon</span></div></a>
+  <a href="krawall.html?v=10"><img src="bilder/schild-flaschen.webp" alt=""><div class="schild"><b>Krawall im Saloon</b><span>Hier geht es zur Theke</span></div></a>
+  <a href="bahnhof.html?v=10"><img src="bilder/schild-bahnhof.webp" alt=""><div class="schild"><b>Überfall auf Gleis 1</b><span>Hier geht es zum Bahnhof</span></div></a>
+  <a href="duell.html?v=10"><img src="bilder/cowboy-schiesst.webp" alt=""><div class="schild"><b>Zwölf Uhr mittags</b><span>Hier geht es zum Duell</span></div></a>
 </nav>
-<a class="start" href="index.html?v=8">Zum Startbild</a>
-<script src="punktestand.js?v=8"></script>
+<a class="start" href="index.html?v=10">Zum Startbild</a>
+<script src="punktestand.js?v=10"></script>
 <script>document.getElementById("stand").textContent = Punktestand.summe();</script>
 </body>
 </html>
